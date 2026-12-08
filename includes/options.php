@@ -216,7 +216,7 @@ function editor_allow_global_styles() {
 }
 
 function editor_sanitize_styles_scripts( $input ) {
-    $lines = preg_split( '/[\r\n]+/', $input );
+    $lines = preg_split( '/[\r\n]+/', is_string( $input ) ? $input : '' );
     $lines = array_filter( array_map( 'trim', $lines ) );
     if ( in_array( '*', $lines ) ) {
         return '*';

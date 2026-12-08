@@ -68,8 +68,8 @@ add_action( 'enqueue_block_editor_assets', function() {
     );
 
     $blocks_file = plugin_dir_path(__FILE__) . '../build/blocks/blocks.json';
-    $blocks = json_decode( file_get_contents( $blocks_file ), true );
-    
+    $blocks = is_readable( $blocks_file ) ? json_decode( (string) file_get_contents( $blocks_file ), true ) : null;
+
     // register each blocks 
     if ( !empty( $blocks['blocks'] ) ) {
         foreach ( $blocks['blocks'] as $block ) {
@@ -105,7 +105,7 @@ add_action( 'enqueue_block_editor_assets', function() {
     wp_enqueue_script(
         XCLSR_BTSTRP_EDITOR_PREFIX.'-inline-code',
         plugins_url( '/build/inline-code/index.js', dirname(__FILE__) ),
-        array( 'wp-rich-text', 'wp-element', 'wp-editor' ),
+        array( 'wp-dom', 'wp-rich-text', 'wp-element', 'wp-editor' ),
         XCLSR_BTSTRP_EDITOR_VERSION
     );
 
@@ -113,7 +113,7 @@ add_action( 'enqueue_block_editor_assets', function() {
     wp_enqueue_script(
         XCLSR_BTSTRP_EDITOR_PREFIX.'-modification',
         plugins_url( '/build/editor/index.js', dirname(__FILE__) ),
-        array( 'wp-blocks', 'wp-components', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-editor', 'wp-element', 'wp-format-library', 'wp-plugins', 'wp-rich-text' ),
+        array( 'wp-api-fetch', 'wp-blocks', 'wp-components', 'wp-core-data', 'wp-data', 'wp-dom-ready', 'wp-editor', 'wp-element', 'wp-format-library', 'wp-plugins', 'wp-rich-text' ),
         XCLSR_BTSTRP_EDITOR_VERSION
     );
 

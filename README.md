@@ -2,9 +2,9 @@
 **Contributors:** [eslin87](https://profiles.wordpress.org/eslin87/)  
 **Tags:** bootstrap, css, js, editor, block  
 **Requires at least:** 7.0  
-**Requires PHP:** 8.0  
-**Tested up to:** 7.1  
-**Stable tag:** 1.3.4  
+**Requires PHP:** 8.3  
+**Tested up to:** 7.2  
+**Stable tag:** 1.3.5  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
@@ -20,8 +20,9 @@ This section describes how to install and activate the plugin.
 
 ### Requirements ###
 
-1. PHP 8.0 or higher.
-2. The Gutenberg (Block) Editor enabled.
+1. PHP 8.3 or higher.
+2. WordPress 7.0 or higher.
+3. The Gutenberg (Block) Editor enabled.
 
 ### Instructions ###
 
@@ -37,8 +38,19 @@ This section describes how to install and activate the plugin.
 
 ## Changelog ##
 
-### 1.3.3.1 (2026-11-04) ###
-*Remove deprecated collapsible style variants
+### 1.3.5 (2026-12-09) ###
+* Update Homepage pattern with course outcomes
+* Tested with WordPress 7.2 and PHP 8.6.
+* Security: When pages are unlisted, links to media uploaded to a page now point to the file itself instead of an address built from the page's private URL.
+* Security: Links and media sources that use `javascript:`, `vbscript:`, or `data:` addresses are removed when a page is displayed, including in the "Get HTML Code" output.
+* Security: Tab titles, the inline code preview, and the media embed preview can no longer run HTML code inside the editor.
+* Security: The "Failed to load image" notice only links to web addresses that start with `http://` or `https://`.
+* Fix "Get HTML Code" not working when WordPress's REST API settings were not loaded, and stop it from failing silently when the request is rejected.
+* Fix an editor error that could happen when moving the cursor in and out of Excelsior Bootstrap blocks while the Insert Icon button was available.
+* Fix the course number and year filters on the admin page list affecting other queries on that screen.
+
+### 1.3.4 (2026-11-04) ###
+* Remove deprecated collapsible style variants
 
 ### 1.3.3 (2026-11-02) ###
 * Remove deprecated patterns.

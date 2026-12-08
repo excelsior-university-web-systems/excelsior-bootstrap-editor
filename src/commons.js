@@ -735,7 +735,7 @@ const toStyleObject = ( pairs ) =>
  * @returns {string}
  */
 const buildIframeHtml = ( src, mediaTitle, config, styleString, scrolling ) =>
-    `<iframe src="${ escapeAttr( src ) }" title="${ escapeAttr( mediaTitle ) }" scrolling="${ scrolling }" frameborder="0" allow="${ escapeAttr( config.allow ) }" referrerpolicy="strict-origin-when-cross-origin" style="${ escapeAttr( styleString ) }" loading="lazy"${ config.allowFullscreen ? ' allowfullscreen' : '' }></iframe>`;
+    `<iframe src="${ escapeAttr( src ) }" title="${ escapeAttr( mediaTitle ) }" scrolling="${ escapeAttr( scrolling ) }" frameborder="0" allow="${ escapeAttr( config.allow ) }" referrerpolicy="strict-origin-when-cross-origin" style="${ escapeAttr( styleString ) }" loading="lazy"${ config.allowFullscreen ? ' allowfullscreen' : '' }></iframe>`;
 
 /**
  * Renders a media embed iframe. The media type is derived from the source URL
