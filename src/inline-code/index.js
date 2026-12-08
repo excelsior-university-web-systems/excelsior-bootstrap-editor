@@ -2,6 +2,7 @@ import { registerFormatType, applyFormat, removeFormat, getActiveFormat } from '
 import { useState, useEffect, useCallback, useRef } from '@wordpress/element';
 import { RichTextToolbarButton } from '@wordpress/block-editor';
 import { Popover, SelectControl, Button, Modal, __experimentalSpacer as Spacer } from '@wordpress/components';
+import { safeHTML } from '@wordpress/dom';
 import { XCLSR_BTSTRP_EDITOR_PREFIX } from '../constants';
 
 const INLINE_CODE_FORMAT_NAME = XCLSR_BTSTRP_EDITOR_PREFIX + '/inline-code';
@@ -285,7 +286,7 @@ wp.domReady(() => {
             }, [isPreviewing]);
 
             // Convert the current RichText value to HTML for use in the preview modal.
-            const previewHTML = wp.richText.toHTMLString({ value });
+            const previewHTML = safeHTML( wp.richText.toHTMLString({ value }) );
 
             return (
                 <>

@@ -279,7 +279,7 @@ export default function Edit ( { attributes, setAttributes, context, clientId } 
                 { hasError ? (
                     <div className="excelsior-image-error">
                         <div className="alert alert-warning my-0">
-                            <p className='my-0'><strong>Failed to load image.</strong> The image at <a href={url} target='_blank' rel='noopener noreferrer'>{url}</a> cannot be displayed. If it's from Canvas, sign in to Canvas first and refresh the editor. If the image still doesn't load, try signing out and back in to refresh the Canvas session. Canvas image URL should follow this format: <code>https://excelsior.instructure.com/courses/[<em>course_id</em>]/files/[<em>image_id</em>]/preview</code>.</p>
+                            <p className='my-0'><strong>Failed to load image.</strong> The image at { isValidUrl( url ) ? <a href={url} target='_blank' rel='noopener noreferrer'>{url}</a> : url } cannot be displayed. If it's from Canvas, sign in to Canvas first and refresh the editor. If the image still doesn't load, try signing out and back in to refresh the Canvas session. Canvas image URL should follow this format: <code>https://excelsior.instructure.com/courses/[<em>course_id</em>]/files/[<em>image_id</em>]/preview</code>.</p>
                         </div>
                     </div>
                 ) : (

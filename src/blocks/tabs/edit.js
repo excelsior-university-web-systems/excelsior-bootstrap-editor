@@ -2,7 +2,7 @@ import { InnerBlocks, useBlockProps, InspectorControls } from '@wordpress/block-
 import { PanelBody, SelectControl } from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
-import { useMinimumChildBlocks } from '../../commons';
+import { sanitizeHTML, useMinimumChildBlocks } from '../../commons';
 import { XCLSR_BTSTRP_EDITOR_PREFIX } from '../../constants';
 import metadata from './block.json';
 
@@ -100,7 +100,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
                             aria-controls={`${tab.uniqueId}-pane`}
                             aria-selected={index === 0 ? 'true' : 'false'}
                             onClick={(e)=>{e.preventDefault()}}
-                            dangerouslySetInnerHTML = { {__html: tab.title || ' '}}
+                            dangerouslySetInnerHTML = { {__html: sanitizeHTML( tab.title ) || ' '}}
                         />
                     </li>
                 ))}

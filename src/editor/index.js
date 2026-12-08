@@ -1,4 +1,5 @@
 import { addFilter } from '@wordpress/hooks';
+import apiFetch from '@wordpress/api-fetch';
 import { XCLSR_BTSTRP_EDITOR_PREFIX, XCLSR_BTSTRP_LEARNING_PATH_TAXONOMY, XCLSR_BTSTRP_POST_TYPE } from '../constants';
 import { registerPlugin } from '@wordpress/plugins';
 import { PluginPostStatusInfo } from '@wordpress/editor';
@@ -592,12 +593,7 @@ const getSelectedLearningPathTermName = ( post ) => {
         return Promise.resolve( '' );
     }
 
-    return fetch( `${ wpApiSettings.root }wp/v2/${ XCLSR_BTSTRP_LEARNING_PATH_TAXONOMY }/${ learningPathTermId }?context=edit`, {
-        headers: {
-            'X-WP-Nonce': wpApiSettings.nonce,
-        },
-    } )
-        .then( ( response ) => response.ok ? response.json() : Promise.reject( response ) )
+    return apiFetch( { path: `/wp/v2/${ XCLSR_BTSTRP_LEARNING_PATH_TAXONOMY }/${ learningPathTermId }?context=edit` } )
         .then( ( term ) => term.name || '' )
         .catch( ( error ) => {
             console.error( 'Error fetching the learning path version:', error );
@@ -662,16 +658,10 @@ const GetCodeButton = () => {
     // Define the function that will execute when the button is clicked
     const getRenderedHTML = () => {
         const postId = select('core/editor').getCurrentPostId();
-        const restUrl = `${wpApiSettings.root}wp/v2/excelsior_bootstrap/${postId}?context=edit&t=${new Date().getTime()}`;
         setIsRetrievingHTML(true);
-    
+
         // Fetch the raw content via REST API
-        fetch(restUrl, {
-            headers: {
-                'X-WP-Nonce': wpApiSettings.nonce,
-            },
-        })
-            .then((response) => response.json())
+        apiFetch( { path: `/wp/v2/${ XCLSR_BTSTRP_POST_TYPE }/${ postId }?context=edit&t=${ new Date().getTime() }` } )
             .then((post) => getSelectedLearningPathTermName( post ).then( ( learningPath ) => ( { post, learningPath } ) ) )
             .then(({ post, learningPath }) => {
                 const filteredContent = removeWordPressClasses( post.content.rendered );

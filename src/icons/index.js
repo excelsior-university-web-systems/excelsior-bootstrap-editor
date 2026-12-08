@@ -38,12 +38,13 @@ wp.domReady( () => {
             return false;
 
         }, [selectedBlock] );
-    
+
+        const [isOpen, setOpen] = useState( false );
+
         if ( !isNestedInExcelsiorBootstrap ) {
             return null; // Do not render the button if not nested in the target block
         }
 
-        const [isOpen, setOpen] = useState( false );
         const openIconModal = () => setOpen( true );
         const closeIconModal = () => setOpen( false );
 

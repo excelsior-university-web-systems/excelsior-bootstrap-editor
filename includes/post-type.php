@@ -321,7 +321,7 @@ add_action( 'restrict_manage_posts', __NAMESPACE__.'\\course_and_year_filtering_
 function filter_posts_by_course_number_and_year( $query ) {
     global $pagenow;
 
-    if ( is_admin() && $pagenow == 'edit.php' && isset($_GET['post_type']) && $_GET['post_type'] === XCLSR_BTSTRP_POST_TYPE ) {
+    if ( is_admin() && $query->is_main_query() && $pagenow == 'edit.php' && isset($_GET['post_type']) && $_GET['post_type'] === XCLSR_BTSTRP_POST_TYPE ) {
         $meta_query = array();
 
         // Filter by Course Number
@@ -385,7 +385,7 @@ function boots_remove_all_styles_and_scripts() {
     }
 
     global $wp_styles, $wp_scripts;
-    $required[] = 'excelsior-bootstrap-editor-frontend';
+    $required = array( 'excelsior-bootstrap-editor-frontend' );
 
     if ( !in_array('excelsior-bootstrap-editor-frontend', $wp_styles->queue, true ) ) {
         wp_enqueue_style( 'excelsior-bootstrap-editor-frontend' );
@@ -528,6 +528,25 @@ function exclude_unlisted_from_sitemaps( $post_types ) {
 }
 
 add_filter( 'wp_sitemaps_post_types', __NAMESPACE__.'\\exclude_unlisted_from_sitemaps' );
+
+// Attachment page links are built from the parent's permalink, which would reveal the unlisted URL.
+function hide_unlisted_parent_in_attachment_link( $link, $attachment_id ) {
+    if ( ! is_unlisted() ) {
+        return $link;
+    }
+
+    $parent_id = wp_get_post_parent_id( $attachment_id );
+
+    if ( ! $parent_id || get_post_type( $parent_id ) !== XCLSR_BTSTRP_POST_TYPE ) {
+        return $link;
+    }
+
+    $file_url = wp_get_attachment_url( $attachment_id );
+
+    return $file_url ? $file_url : $link;
+}
+
+add_filter( 'attachment_link', __NAMESPACE__.'\\hide_unlisted_parent_in_attachment_link', 10, 2 );
 
 function exclude_from_rest_search( $query_args ) {
     if ( current_user_can_read_rest() ) {
