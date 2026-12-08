@@ -2,9 +2,9 @@
 Contributors: eslin87
 Tags: bootstrap, css, js, editor, block
 Requires at least: 7.0
-Requires PHP: 8.0
-Tested up to: 7.1
-Stable tag: 1.3.4
+Requires PHP: 8.3
+Tested up to: 7.2
+Stable tag: 1.3.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,8 +35,11 @@ This section describes how to install and activate the plugin.
 
 == Changelog ==
 
-= 1.3.3.1 (2026-11-04) =
-*Remove deprecated collapsible style variants
+= 1.3.5 (2026-12-09) =
+* Update Homepage pattern with course outcomes
+
+= 1.3.4 (2026-11-04) =
+* Remove deprecated collapsible style variants
 
 = 1.3.3 (2026-11-02) =
 * Remove deprecated patterns.

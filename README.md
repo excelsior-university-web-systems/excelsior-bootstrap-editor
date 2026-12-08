@@ -2,9 +2,9 @@
 **Contributors:** [eslin87](https://profiles.wordpress.org/eslin87/)  
 **Tags:** bootstrap, css, js, editor, block  
 **Requires at least:** 7.0  
-**Requires PHP:** 8.0  
-**Tested up to:** 7.1  
-**Stable tag:** 1.3.4  
+**Requires PHP:** 8.3  
+**Tested up to:** 7.2  
+**Stable tag:** 1.3.5  
 **License:** GPLv2 or later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 
