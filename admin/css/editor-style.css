@@ -7,6 +7,13 @@
     align-items: center;
 }
 
+/* Override Prism's whitespace rules for long HTML attributes and URLs. */
+.components-modal__frame.get-code-modal pre,
+.components-modal__frame.get-code-modal pre > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 .components-panel__body.get-code-btn-panel,
 .components-panel__body.course-meta-panel {
     display: block !important;

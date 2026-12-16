@@ -4,7 +4,7 @@ Tags: bootstrap, css, js, editor, block
 Requires at least: 7.0
 Requires PHP: 8.3
 Tested up to: 7.2
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,6 +35,9 @@ This section describes how to install and activate the plugin.
 1. Example Excelsior Bootstrap Editor blocks in use.
 
 == Changelog ==
+
+= 1.3.6 (2026-12-16) =
+* Wrap long lines in the "Get HTML Code" preview so the "Copy Code" button stays visible without horizontal scrolling.
 
 = 1.3.5 (2026-12-09) =
 * Update Homepage pattern with course outcomes
